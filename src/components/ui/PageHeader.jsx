@@ -4,7 +4,6 @@ import bgImage from '../../assets/img/FOTO-4-CONSUL-1-scaled.jpg';
 const PageHeader = ({ title, badge = "Más de 27 años de experiencia" }) => {
   return (
     <div className="relative pt-32 pb-24 md:pt-40 md:pb-32 flex items-center justify-center text-center overflow-hidden mt-[80px] lg:mt-0">
-      {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img src={bgImage} alt="Fondo QMEDIC" className="w-full h-full object-cover grayscale-[20%]" />
         <div className="absolute inset-0 bg-qmedic-darkest/70"></div>

@@ -3,7 +3,6 @@ import { BrowserRouter, useLocation, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 
-// Pages
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -11,7 +10,6 @@ import PricingPage from './pages/PricingPage';
 import ExperiencePage from './pages/ExperiencePage';
 import ContactPage from './pages/ContactPage';
 
-// Scroll to top on route change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -40,7 +38,6 @@ function App() {
         </main>
         <Footer />
         
-        {/* Floating WhatsApp */}
         <a 
           href="https://wa.me/51925602615" 
           target="_blank" 

@@ -16,7 +16,6 @@ const Comparison = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {/* Competitor / Traditional */}
           <div className="bg-qmedic-surface p-10 rounded-[2rem] border border-qmedic-border">
             <h3 className="text-2xl font-bold text-qmedic-muted text-center mb-8">
               Otros Centros Tradicionales
@@ -37,7 +36,6 @@ const Comparison = () => {
             </ul>
           </div>
 
-          {/* QMEDIC */}
           <div className="bg-qmedic-primary/5 p-10 rounded-[2rem] border-2 border-qmedic-primary relative shadow-lg">
             <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-qmedic-primary text-white px-4 py-1 rounded-full text-sm font-bold tracking-widest uppercase shadow-md">
               El Método QMEDIC
