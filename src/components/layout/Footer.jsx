@@ -6,13 +6,13 @@ import logoImg from '../../assets/img/qmedic_logo.png';
 const Footer = () => {
   return (
     <footer className="bg-qmedic-darkest pt-16 pb-8 border-t border-white/10 text-white relative">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mb-12">
           
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start text-center md:text-left md:pl-4 lg:pl-8">
             <div className="flex items-center space-x-3 mb-6">
               <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center p-1 shadow-lg overflow-hidden border border-white/20">
-                <img src={logoImg} alt="QMEDIC Logo" className="w-full h-full object-contain scale-110" />
+                <img src={logoImg} alt="QMEDIC Logo" loading="lazy" decoding="async" className="w-full h-full object-contain scale-110" />
               </div>
               <div>
                 <h3 className="text-2xl font-black text-white tracking-wider">QMEDIC</h3>

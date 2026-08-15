@@ -1,11 +1,44 @@
-import React, { useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import AnimatedSection from '../ui/AnimatedSection';
-import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ShieldCheck, Award, ArrowRight, Volume2, X, Play } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { CheckCircle2, ShieldCheck, Award, ArrowRight } from 'lucide-react';
 import aboutVideo from '../../assets/videos/QuienesSomos.mp4';
 
 const About = () => {
-  const [showVideoModal, setShowVideoModal] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Attempt to play when in view
+            if (videoRef.current) {
+              videoRef.current.play().catch((err) => {
+                console.warn("Navegador bloqueó el autoplay con sonido:", err);
+              });
+            }
+          } else {
+            // Pause when out of view
+            if (videoRef.current) {
+              videoRef.current.pause();
+            }
+          }
+        });
+      },
+      { threshold: 0.5 } // Trigger when 50% of video is visible
+    );
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
+    };
+  }, []);
 
   return (
     <AnimatedSection id="nosotros" className="py-24 bg-white relative overflow-hidden">
@@ -18,7 +51,7 @@ const About = () => {
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
           >
             <div className="inline-flex items-center space-x-2 bg-qmedic-surface px-4 py-2 rounded-full text-xs md:text-sm font-bold text-qmedic-primary mb-6 uppercase tracking-wider border border-qmedic-border shadow-sm">
@@ -57,7 +90,7 @@ const About = () => {
                   key={idx}
                   initial={{ opacity: 0, x: -25 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.5, delay: idx * 0.12 }}
                   whileHover={{ x: 6 }}
                   className="flex items-start bg-qmedic-surface/70 hover:bg-qmedic-surface p-4 rounded-2xl border border-qmedic-border transition-all duration-300 shadow-sm"
@@ -96,52 +129,12 @@ const About = () => {
                 </div>
               </motion.div>
             </div>
-          </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            <div className="absolute -inset-4 bg-gradient-to-tr from-qmedic-primary/20 via-cyan-300/20 to-qmedic-light/20 rounded-[2.5rem] transform -rotate-1 filter blur-md"></div>
-            
-            <div 
-              className="relative bg-black rounded-[2rem] w-full aspect-video flex items-center justify-center overflow-hidden border-2 border-white/30 shadow-2xl group cursor-pointer"
-              onClick={() => setShowVideoModal(true)}
-            >
-              <video 
-                autoPlay 
-                loop 
-                muted
-                playsInline 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
-              >
-                <source src={aboutVideo} type="video/mp4" />
-              </video>
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-center justify-center">
-                <motion.div 
-                  whileHover={{ scale: 1.15 }}
-                  className="w-16 h-16 rounded-full bg-qmedic-primary text-white flex items-center justify-center shadow-2xl border-2 border-white/40 group-hover:bg-qmedic-dark transition-all duration-300"
-                >
-                  <Play size={28} className="ml-1" fill="currentColor" />
-                </motion.div>
-              </div>
-
-              <div className="absolute bottom-4 left-4 bg-black/70 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center space-x-1.5 border border-white/20">
-                <Volume2 size={14} className="text-cyan-300 animate-pulse" />
-                <span>Clic para ver con audio completo</span>
-              </div>
-            </div>
-            
             <motion.div 
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ delay: 0.3 }}
-              className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-qmedic-border hidden sm:flex items-center space-x-3"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mt-6 flex items-center space-x-4 bg-white border border-qmedic-border rounded-2xl p-4 shadow-sm inline-flex"
             >
               <div className="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center font-bold">
                 <Award size={28} />
@@ -153,50 +146,31 @@ const About = () => {
             </motion.div>
           </motion.div>
 
+          <motion.div 
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            className="relative"
+          >
+            <div className="absolute -inset-4 bg-gradient-to-tr from-qmedic-primary/20 via-cyan-300/20 to-qmedic-light/20 rounded-[2.5rem] transform -rotate-1 filter blur-md"></div>
+            
+            <div className="relative bg-black rounded-[2rem] w-full aspect-video flex items-center justify-center overflow-hidden border-2 border-white/30 shadow-2xl">
+              <video 
+                ref={videoRef}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-contain"
+              >
+                <source src={aboutVideo} type="video/mp4" />
+              </video>
+            </div>
+            
+          </motion.div>
+
         </div>
       </div>
-
-      <AnimatePresence>
-        {showVideoModal && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={() => setShowVideoModal(false)}
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-4xl bg-gray-950 rounded-3xl overflow-hidden shadow-2xl border border-white/20"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between p-4 bg-gray-900 border-b border-white/10 text-white">
-                <span className="text-sm font-bold text-gray-200">
-                  ¿Quiénes Somos? — QMEDIC Especialistas en Columna
-                </span>
-                <button 
-                  onClick={() => setShowVideoModal(false)}
-                  className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors"
-                  aria-label="Cerrar video"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="aspect-video w-full bg-black flex items-center justify-center">
-                <video 
-                  src={aboutVideo} 
-                  controls 
-                  autoPlay 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </AnimatedSection>
   );
 };

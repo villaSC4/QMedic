@@ -35,9 +35,9 @@ const therapies = [
     image: fisioImg,
     video: null,
     benefits: [
-      "Alivia el dolor y desinflama articulaciones",
-      "Mejora la fuerza y tono muscular",
-      "Restaura la flexibilidad y el rango de movimiento"
+      "Movilidad",
+      "Fuerza muscular",
+      "Mayor flexibilidad"
     ]
   },
   {
@@ -49,9 +49,9 @@ const therapies = [
     image: acupunturaImg,
     video: acupunturaVideo,
     benefits: [
-      "Controla el estrés y la ansiedad muscular",
-      "Apoya eficazmente en la recuperación de lesiones",
-      "Desinflama y produce analgesia natural"
+      "Control de estrés/ansiedad",
+      "Apoyo en recuperación de lesiones",
+      "Desinflamación y alivio de dolor"
     ]
   },
   {
@@ -63,9 +63,9 @@ const therapies = [
     image: quiroImg,
     video: quiroVideo,
     benefits: [
-      "Libera la presión sobre los nervios (alivia el dolor)",
-      "Corrige la postura y balance corporal",
-      "Restaura la movilidad de las vértebras"
+      "Liberación de presión sobre nervios",
+      "Corrección postural",
+      "Restauración de movilidad"
     ]
   },
   {
@@ -77,9 +77,9 @@ const therapies = [
     image: traccionLumbarImg,
     video: traccionLumbarVideo,
     benefits: [
-      "Reduce la presión de los discos intervertebrales",
-      "Disminuye la rigidez y contractura muscular",
-      "Mejora notablemente la postura lumbar"
+      "Descompresión de discos vertebrales",
+      "Disminución de rigidez muscular",
+      "Mejora postural"
     ]
   },
   {
@@ -91,10 +91,9 @@ const therapies = [
     image: null,
     video: traccionCervicalVideo,
     benefits: [
-      "Reduce la presión sobre los discos cervicales",
-      "Disminuye la tensión y rigidez muscular del cuello",
-      "Alivia molestias y sensación de presión en el cuello",
-      "Mejora la movilidad cervical y postura"
+      "Reducción de presión en discos cervicales",
+      "Disminución de tensión/rigidez",
+      "Alivio de sensación de pesadez y mejora de movilidad"
     ]
   }
 ];
@@ -139,7 +138,7 @@ const Services = () => {
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-14"
         >
@@ -158,7 +157,7 @@ const Services = () => {
         <motion.div 
           initial={{ opacity: 0, scale: 0.95, y: 25 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto mb-16"
         >
@@ -197,7 +196,7 @@ const Services = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {therapies.map((therapy) => (
@@ -221,6 +220,7 @@ const Services = () => {
                         loop 
                         muted 
                         playsInline 
+                        preload="none"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                       />
                       <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full flex items-center space-x-1.5 border border-white/20">
@@ -238,6 +238,8 @@ const Services = () => {
                     <img 
                       src={therapy.image} 
                       alt={therapy.title} 
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : (

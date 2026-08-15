@@ -5,9 +5,9 @@ import { Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Tag } from 'lucide-rea
 
 const Pricing = () => {
   return (
-    <AnimatedSection id="tarifas" className="py-24 bg-qmedic-darkest text-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-qmedic-primary/25 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-qmedic-light/25 blur-3xl rounded-full pointer-events-none" />
+    <AnimatedSection id="tarifas" className="py-24 bg-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-qmedic-primary/10 blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-100/50 blur-3xl rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
@@ -15,35 +15,35 @@ const Pricing = () => {
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-xs md:text-sm font-bold text-cyan-300 mb-6 uppercase tracking-wider border border-white/10 shadow-sm">
+            <div className="inline-flex items-center space-x-2 bg-qmedic-surface px-4 py-2 rounded-full text-xs md:text-sm font-bold text-qmedic-primary mb-6 uppercase tracking-wider border border-qmedic-border shadow-sm">
               <Tag size={16} />
               <span>Tarifas Claras & Transparentes</span>
             </div>
 
-            <h2 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight text-white">
+            <h2 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight text-qmedic-darkest">
               Modelo de Atención y Tarifas de QMEDIC
             </h2>
             
-            <p className="text-base md:text-lg text-qmedic-lighter mb-8 leading-relaxed">
+            <p className="text-base md:text-lg text-qmedic-charcoal mb-8 leading-relaxed font-medium">
               En QMEDIC creemos en una atención accesible, transparente y verdaderamente integral. No pagas por cada técnica individual: pagas por tu recuperación completa.
             </p>
             
             <motion.div 
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
-              className="bg-white/10 backdrop-blur-md border-l-4 border-yellow-400 p-6 md:p-8 rounded-r-3xl mb-8 shadow-2xl border-y border-r border-white/10"
+              className="bg-qmedic-surface border-l-4 border-yellow-400 p-6 md:p-8 rounded-r-3xl mb-8 shadow-md border-y border-r border-qmedic-border"
             >
               <div className="flex items-center mb-3">
-                <Sparkles className="text-yellow-400 mr-3 flex-shrink-0 animate-spin" size={28} />
-                <h3 className="text-xl md:text-2xl font-black text-white tracking-wide uppercase">
+                <Sparkles className="text-yellow-500 mr-3 flex-shrink-0 animate-spin" size={28} />
+                <h3 className="text-xl md:text-2xl font-black text-qmedic-darkest tracking-wide uppercase">
                   Regla de Oro QMEDIC
                 </h3>
               </div>
-              <p className="text-sm md:text-base text-gray-200 font-medium leading-relaxed">
-                <strong className="text-yellow-300 font-extrabold">NO SE COBRA POR TERAPIA INDIVIDUAL.</strong> Cada sesión consiste en una combinación de terapias personalizadas (quiropráctica, fisioterapia, tracción y acupuntura) adaptadas a la necesidad de tu cuerpo.
+              <p className="text-sm md:text-base text-qmedic-muted font-medium leading-relaxed">
+                <strong className="text-yellow-600 font-extrabold">NO SE COBRA POR TERAPIA INDIVIDUAL.</strong> Cada sesión consiste en una combinación de terapias personalizadas (quiropráctica, fisioterapia, tracción y acupuntura) adaptadas a la necesidad de tu cuerpo.
               </p>
             </motion.div>
 
@@ -57,11 +57,11 @@ const Pricing = () => {
                   key={idx}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ delay: 0.1 + idx * 0.1 }}
-                  className="flex items-center text-sm md:text-base text-gray-200"
+                  className="flex items-center text-sm md:text-base text-qmedic-charcoal font-medium"
                 >
-                  <CheckCircle2 size={20} className="text-cyan-400 mr-3 flex-shrink-0" />
+                  <CheckCircle2 size={20} className="text-qmedic-primary mr-3 flex-shrink-0" />
                   <span>{item}</span>
                 </motion.div>
               ))}
@@ -71,7 +71,7 @@ const Pricing = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 35 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
             className="bg-white rounded-[2.5rem] p-8 md:p-12 text-qmedic-charcoal shadow-2xl relative border border-gray-100"
           >

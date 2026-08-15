@@ -1,14 +1,22 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, useLocation, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import PricingPage from './pages/PricingPage';
-import ExperiencePage from './pages/ExperiencePage';
-import ContactPage from './pages/ContactPage';
+// Code splitting using React.lazy for pages
+const HomePage = lazy(() => import('./pages/HomePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+// Loader component for Suspense fallback
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-screen bg-white">
+    <div className="w-12 h-12 border-4 border-qmedic-primary border-t-transparent rounded-full animate-spin"></div>
+  </div>
+);
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -27,14 +35,16 @@ function App() {
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/nosotros" element={<AboutPage />} />
-            <Route path="/servicios" element={<ServicesPage />} />
-            <Route path="/tarifas" element={<PricingPage />} />
-            <Route path="/experiencia" element={<ExperiencePage />} />
-            <Route path="/contacto" element={<ContactPage />} />
-          </Routes>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/nosotros" element={<AboutPage />} />
+              <Route path="/servicios" element={<ServicesPage />} />
+              <Route path="/tarifas" element={<PricingPage />} />
+              <Route path="/experiencia" element={<ExperiencePage />} />
+              <Route path="/contacto" element={<ContactPage />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
         

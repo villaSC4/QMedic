@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Info, Award, Activity, ShieldCheck, ThumbsUp, ArrowRight } from 'lucide-react';
 import bgVideo from '../../assets/videos/Principal.mp4';
@@ -50,6 +50,7 @@ const Hero = () => {
           loop 
           muted 
           playsInline 
+          preload="none"
           className="w-full h-full object-cover scale-105"
         >
           <source src={bgVideo} type="video/mp4" />
@@ -63,11 +64,12 @@ const Hero = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
+          style={{ willChange: "transform, opacity" }}
           className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center"
         >
           <motion.div 
             variants={itemVariants} 
-            className="inline-flex items-center justify-center space-x-2 bg-qmedic-primary/20 backdrop-blur-md text-white px-6 py-2 rounded-full font-bold text-xs md:text-sm tracking-wider uppercase mb-6 shadow-lg border border-white/20"
+            className="inline-flex items-center justify-center space-x-2 bg-qmedic-primary/30 text-white px-6 py-2 rounded-full font-bold text-xs md:text-sm tracking-wider uppercase mb-6 shadow-lg border border-white/20"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-300 animate-ping mr-1"></span>
             <span>NUESTRA MÁQUINA DE EXPANSIÓN Y TRACCIÓN</span>
@@ -114,7 +116,7 @@ const Hero = () => {
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.96 }}
               href="#nosotros" 
-              className="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 px-8 py-4 rounded-2xl font-bold text-base md:text-lg flex items-center justify-center backdrop-blur-md transition-all group w-full sm:w-auto"
+              className="bg-white/15 hover:bg-white/25 text-white border-2 border-white/30 px-8 py-4 rounded-2xl font-bold text-base md:text-lg flex items-center justify-center transition-all group w-full sm:w-auto"
             >
               <Info className="mr-3" size={20} />
               Quiénes somos
@@ -130,20 +132,10 @@ const Hero = () => {
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               animate={{
                 y: [0, -8, 0],
-                scale: [1, 1.025, 1],
-                boxShadow: [
-                  "0 10px 25px -5px rgba(0, 0, 0, 0.3)",
-                  "0 20px 30px -5px rgba(1, 124, 194, 0.4)",
-                  "0 10px 25px -5px rgba(0, 0, 0, 0.3)"
-                ],
-                borderColor: [
-                  "rgba(255, 255, 255, 0.15)",
-                  "rgba(1, 124, 194, 0.6)",
-                  "rgba(255, 255, 255, 0.15)"
-                ]
+                scale: [1, 1.025, 1]
               }}
               transition={{
                 duration: 3.5,
@@ -157,7 +149,8 @@ const Hero = () => {
                 scale: 1.06, 
                 transition: { duration: 0.25 } 
               }}
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-md transition-colors duration-300 rounded-2xl p-6 flex flex-col items-center text-center shadow-xl border border-white/20 text-white group cursor-pointer justify-between"
+              style={{ willChange: "transform, opacity" }}
+              className="bg-white/15 hover:bg-white/25 transition-colors duration-300 rounded-2xl p-6 flex flex-col items-center text-center shadow-xl border border-white/20 text-white group cursor-pointer justify-between"
             >
               <div className="flex flex-col items-center">
                 <motion.div 
@@ -170,6 +163,7 @@ const Hero = () => {
                     ease: "easeInOut",
                     delay: idx * 0.45
                   }}
+                  style={{ willChange: "transform" }}
                   className="mb-3.5 p-3 rounded-2xl bg-white/10 group-hover:bg-qmedic-primary group-hover:text-white transition-all duration-300 shadow-md"
                 >
                   {card.icon}
@@ -189,4 +183,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default memo(Hero);
